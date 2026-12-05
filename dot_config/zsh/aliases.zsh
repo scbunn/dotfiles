@@ -50,9 +50,4 @@ alias gadog='PAGER="less -F -X" git log --all --decorate --oneline --graph'
 if (( $+commands[kubectl] )); then
   alias k='kubectl'
   compdef k=kubectl  # reuse kubectl completions (loaded in .zshrc)
-{{- if eq .chezmoi.os "linux" }}
-
-  # TapLabs: Garage CLI inside the pod on jupiter (services/garage)
-  alias garage='kubectl -n garage exec -it garage-0 -- /garage -c /etc/garage/garage.toml'
-{{- end }}
 fi

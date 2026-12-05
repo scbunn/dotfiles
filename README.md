@@ -44,7 +44,7 @@ repo and replace that with your own fork.
 ## The private repo
 
 The public config reads these from `~/.local/share/dotfiles-private`. That path can be
-a symlink to a checkout somewhere else (for example `~/sources/dotfiles-private`):
+a symlink to a checkout somewhere else (for example `~/source/dotfiles-private`):
 
 | Path | Read by | Holds |
 |------|---------|-------|
