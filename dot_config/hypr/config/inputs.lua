@@ -7,6 +7,7 @@ hl.config({
     repeat_rate = 35,
     repeat_delay = 200,
 	  touchpad = {
+	    tap_to_click = false,
 	    disable_while_typing = true,
   	  clickfinger_behavior = true,
   	  natural_scroll = true,
