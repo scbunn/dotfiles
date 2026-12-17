@@ -1,0 +1,14 @@
+{{- if and (eq .chezmoi.os "linux") (not (contains "microsoft" (.chezmoi.kernel.osrelease | lower))) -}}
+#!/bin/sh
+# Make Brave Origin the default browser in mimeapps.list.
+# mimeapps.list itself is not managed: apps rewrite it and it holds machine-specific entries.
+# xdg-mime is used instead of xdg-settings, which refuses to run while $BROWSER is set.
+desktop=brave-origin-beta.desktop
+for dir in "${XDG_DATA_HOME:-$HOME/.local/share}" /usr/local/share /usr/share; do
+    if [ -f "$dir/applications/$desktop" ]; then
+        xdg-mime default "$desktop" x-scheme-handler/http x-scheme-handler/https text/html application/xhtml+xml
+        exit 0
+    fi
+done
+echo "set-default-browser: $desktop not installed, skipping" >&2
+{{- end }}

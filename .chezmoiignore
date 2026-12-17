@@ -13,6 +13,7 @@ system
 {{- $linuxDesktop := and (eq .chezmoi.os "linux") (not (contains "microsoft" (.chezmoi.kernel.osrelease | lower))) }}
 {{- if not $linuxDesktop }}
 .config/kitty
+.config/uwsm
 .config/hypr
 .config/noctalia
 .local/share/dbus-1
