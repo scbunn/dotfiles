@@ -1,0 +1,25 @@
+{{- if and (eq .chezmoi.os "linux") (not (contains "microsoft" (.chezmoi.kernel.osrelease | lower))) (dig "personal" false .) -}}
+#!/bin/sh
+# Default apps in mimeapps.list: Brave Origin for the web, Betterbird for mail and calendars.
+# mimeapps.list itself is not managed: apps rewrite it and it holds machine-specific entries.
+# xdg-mime is used instead of xdg-settings, which refuses to run while $BROWSER is set.
+
+has_desktop() {
+    for dir in "${XDG_DATA_HOME:-$HOME/.local/share}" /usr/local/share /usr/share; do
+        [ -f "$dir/applications/$1" ] && return 0
+    done
+    echo "set-default-apps: $1 not installed, skipping" >&2
+    return 1
+}
+
+if has_desktop brave-origin-beta.desktop; then
+    xdg-mime default brave-origin-beta.desktop \
+        x-scheme-handler/http x-scheme-handler/https text/html application/xhtml+xml
+fi
+
+if has_desktop eu.betterbird.Betterbird.desktop; then
+    xdg-mime default eu.betterbird.Betterbird.desktop \
+        x-scheme-handler/mailto x-scheme-handler/mid message/rfc822 \
+        x-scheme-handler/webcal x-scheme-handler/webcals text/calendar application/x-extension-ics
+fi
+{{- end }}

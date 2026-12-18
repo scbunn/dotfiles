@@ -7,6 +7,7 @@ LICENSE
 .config/nvim/stylua.toml
 tools
 themes
+betterbird
 system
 
 {{- /* Linux desktop only (not macOS, not WSL): add new Linux configs here */}}

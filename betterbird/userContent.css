@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Message body styling for plain-text mail (HTML mail is left alone).
+   Scoped to mail message URLs only, so web pages are unaffected.
+   ========================================================================== */
+
+@-moz-document url-prefix("imap:"), url-prefix("mailbox:"),
+  url-prefix("imap-message:"), url-prefix("mailbox-message:"),
+  url-prefix("news:"), url-prefix("ews:"), url-prefix("owl:") {
+
+  /* Plain-text / format=flowed bodies: centered readable column */
+  body > .moz-text-flowed,
+  body > .moz-text-plain {
+    font-family: "Inter", "Adwaita Sans", "Noto Sans", sans-serif !important;
+    font-size: 18px !important;
+    line-height: 1.6 !important;
+    max-width: 42em !important;
+    margin: 28px auto !important;
+    padding-inline: 24px !important;
+  }
+
+  body > .moz-text-plain pre,
+  body > .moz-text-flowed pre {
+    font-family: inherit !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    white-space: pre-wrap !important;
+  }
+
+  /* Quoted replies: accent bar instead of the old blue lines */
+  .moz-text-flowed blockquote[type="cite"],
+  .moz-text-plain blockquote[type="cite"] {
+    border-left: 3px solid #3584e4 !important;
+    margin-inline-start: 0 !important;
+    padding-inline-start: 14px !important;
+    opacity: 0.8;
+  }
+
+  /* Signature muted */
+  .moz-txt-sig,
+  .moz-signature {
+    opacity: 0.6;
+  }
+}

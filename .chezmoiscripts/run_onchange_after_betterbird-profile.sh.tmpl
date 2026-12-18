@@ -1,0 +1,35 @@
+{{- if dig "personal" false . -}}
+#!/bin/sh
+# Copies betterbird/user.js and the chrome/ CSS into every Betterbird profile.
+# Profile folders have random names, so they can't be chezmoi targets.
+# Re-runs when these change:
+# user.js: {{ include "betterbird/user.js" | sha256sum }}
+# userChrome.css: {{ include "betterbird/userChrome.css" | sha256sum }}
+# userContent.css: {{ include "betterbird/userContent.css" | sha256sum }}
+# ...and when a new profile appears:
+{{- $profileRoot := joinPath .chezmoi.homeDir ".config/thunderbird" }}
+{{- if eq .chezmoi.os "darwin" }}{{ $profileRoot = joinPath .chezmoi.homeDir "Library/Thunderbird/Profiles" }}{{ end }}
+# profiles: {{ glob (joinPath $profileRoot "*/prefs.js") | join " " }}
+set -eu
+src={{ joinPath .chezmoi.sourceDir "betterbird" | quote }}
+{{- if eq .chezmoi.os "darwin" }}
+root="$HOME/Library/Thunderbird/Profiles"
+{{- else }}
+root="${XDG_CONFIG_HOME:-$HOME/.config}/thunderbird"
+{{- end }}
+
+found=0
+for profile in "$root"/*/; do
+    # Only real profiles (Betterbird has been started with them at least once)
+    [ -f "${profile}prefs.js" ] || continue
+    mkdir -p "${profile}chrome"
+    cp "$src/user.js" "${profile}user.js"
+    cp "$src/userChrome.css" "$src/userContent.css" "${profile}chrome/"
+    echo "betterbird-profile: updated ${profile}"
+    found=1
+done
+
+if [ "$found" -eq 0 ]; then
+    echo "betterbird-profile: no Betterbird profile in $root; start Betterbird once, then run chezmoi apply again" >&2
+fi
+{{- end }}

@@ -1,0 +1,270 @@
+/* ==========================================================================
+   Betterbird / Thunderbird modern restyle (v2, Hylki-inspired)
+   Remove this file (and user.js) to return to stock.
+   Inspect elements live: Ctrl+Shift+Alt+I
+   ========================================================================== */
+
+:root {
+  --mx-font: "Inter", "Adwaita Sans", "Noto Sans", system-ui, sans-serif;
+  --mx-radius: 10px;
+  --mx-radius-sm: 6px;
+  --mx-accent: #3584e4;
+  --mx-accent-hover: color-mix(in srgb, var(--mx-accent) 10%, transparent);
+  --mx-accent-soft: color-mix(in srgb, var(--mx-accent) 20%, transparent);
+}
+
+/* Pane colours (dark theme only; light theme keeps stock colours) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mx-bg-sidebar: #262626;
+    --mx-bg-list: #2c2c2c;
+    --mx-bg-reader: #222222;
+    --mx-bg-raised: #2e2e2e;
+    --mx-muted: rgba(255, 255, 255, 0.62);
+  }
+
+  #folderPane,
+  #folderTree {
+    background-color: var(--mx-bg-sidebar) !important;
+  }
+
+  #threadPane,
+  #threadTree,
+  #threadTree tbody {
+    background-color: var(--mx-bg-list) !important;
+  }
+
+  #messagePane,
+  #messageBrowser,
+  #messageHeader,
+  #messagepanebox {
+    background-color: var(--mx-bg-reader) !important;
+  }
+}
+
+/* ---- Typography -------------------------------------------------------- */
+* {
+  font-family: var(--mx-font) !important;
+}
+
+/* ---- Flat, borderless toolbars ----------------------------------------- */
+#unifiedToolbar,
+unified-toolbar,
+#spacesToolbar,
+#tabs-toolbar,
+#toolbar-menubar {
+  border: none !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+#unifiedToolbar,
+unified-toolbar {
+  padding-block: 6px !important;
+}
+
+toolbarbutton,
+.unified-toolbar-button,
+.button,
+button {
+  border-radius: var(--mx-radius-sm) !important;
+  box-shadow: none !important;
+}
+
+toolbarbutton:not([disabled]):hover,
+.unified-toolbar-button:not([disabled]):hover {
+  background-color: var(--mx-accent-hover) !important;
+}
+
+/* ---- Search boxes: pill shaped ----------------------------------------- */
+global-search-bar,
+search-bar,
+.search-bar,
+input[type="search"] {
+  border-radius: 999px !important;
+}
+
+/* ---- Tabs ---------------------------------------------------------------- */
+.tabmail-tab {
+  border-radius: var(--mx-radius) var(--mx-radius) 0 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.tabmail-tab .tab-background {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* ---- Pane splitters: faint ---------------------------------------------- */
+hr[is="pane-splitter"],
+splitter {
+  opacity: 0.35;
+}
+
+/* ---- Folder pane ---------------------------------------------------------- */
+#folderPane {
+  padding-inline: 6px !important;
+}
+
+#folderTree li > .container {
+  border-radius: var(--mx-radius-sm) !important;
+  margin-block: 1px !important;
+}
+
+#folderTree li > .container:hover {
+  background-color: var(--mx-accent-hover) !important;
+}
+
+#folderTree li.selected > .container {
+  background-color: var(--mx-accent-soft) !important;
+  color: inherit !important;
+}
+
+/* Monochrome outline folder icons (incl. Spam/Trash/etc.) */
+#folderTree li > .container > .icon {
+  --icon-color: currentColor !important;
+  fill: transparent !important;
+  stroke: currentColor !important;
+  color: inherit !important;
+  opacity: 0.8;
+}
+
+#folderTree .unread-count,
+#folderTree .total-count {
+  border-radius: 999px !important;
+  padding-inline: 7px !important;
+}
+
+/* ---- Message list: Cards ---------------------------------------------- */
+#threadTree {
+  padding-inline: 8px !important;
+}
+
+/* No boxed borders: cards sit flat on the list background */
+#threadTree tr[is="thread-card"],
+#threadTree tr[is="thread-card"] > td,
+#threadTree tr[is="thread-card"] .card-container {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  background-color: transparent !important;
+}
+
+#threadTree tr[is="thread-card"] .card-container {
+  border-radius: var(--mx-radius) !important;
+}
+
+#threadTree tr[is="thread-card"]:hover .card-container {
+  background-color: var(--mx-accent-hover) !important;
+}
+
+/* Selected: solid accent fill, white text (like Hylki) */
+#threadTree tr[is="thread-card"].selected .card-container {
+  background-color: var(--mx-accent) !important;
+  color: #fff !important;
+}
+
+#threadTree tr[is="thread-card"].selected .card-container * {
+  color: #fff !important;
+}
+
+/* Sender semibold, date and preview muted */
+#threadTree tr[is="thread-card"] .sender {
+  font-weight: 600 !important;
+}
+
+#threadTree tr[is="thread-card"] .date {
+  font-size: 0.85em !important;
+  opacity: 0.7;
+}
+
+#threadTree tr[is="thread-card"] .thread-card-subject-container,
+#threadTree tr[is="thread-card"] .subject {
+  font-weight: 400 !important;
+}
+
+#threadTree tr[is="thread-card"] .preview,
+#threadTree tr[is="thread-card"] .thread-card-preview,
+#threadTree tr[is="thread-card"] .card-preview {
+  opacity: 0.65;
+}
+
+/* Hide star and "more" buttons unless hovered, selected or starred */
+#threadTree tr[is="thread-card"] .button-star,
+#threadTree tr[is="thread-card"] .tree-button-more,
+#threadTree tr[is="thread-card"] .tree-button-thread-menu {
+  opacity: 0 !important;
+  transition: opacity 120ms ease;
+}
+
+#threadTree tr[is="thread-card"]:hover .button-star,
+#threadTree tr[is="thread-card"]:hover .tree-button-more,
+#threadTree tr[is="thread-card"]:hover .tree-button-thread-menu,
+#threadTree tr[is="thread-card"].selected .button-star,
+#threadTree tr[is="thread-card"].selected .tree-button-more,
+#threadTree tr[is="thread-card"].selected .tree-button-thread-menu,
+#threadTree tr[is="thread-card"][data-properties~="flagged"] .button-star {
+  opacity: 1 !important;
+}
+
+/* Table view rows: a bit more breathing room */
+#threadTree tr[is="thread-row"] > td {
+  padding-block: 3px !important;
+}
+
+#threadTree thead th,
+#threadTree .tree-table-cell-container {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* ---- Message header (reading pane) ------------------------------------- */
+#messageHeader,
+#messagepanebox {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+#messageHeader {
+  padding: 14px 20px !important;
+}
+
+/* Big bold subject */
+#expandedsubjectBox,
+#expandedsubjectBox .header-row,
+.message-header-subject {
+  font-size: 1.6em !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+}
+
+/* Sender name semibold */
+#expandedfromBox .recipient-single-line,
+#expandedfromRow .header-recipient {
+  font-weight: 600 !important;
+}
+
+/* ---- Sender avatars (Auto Profile Picture add-on) --------------------- */
+.card-layout {
+  --recipient-avatar-size: 40px !important;   /* was 34px */
+}
+
+/* Center the avatar column top-to-bottom in the card */
+#threadTree tr[is="thread-card"] .card-container {
+  align-items: center !important;
+}
+#threadTree tr[is="thread-card"] .thread-card-column:has(.recipient-avatar) {
+  align-items: center !important;
+  align-self: stretch !important;
+}
+#threadTree tr[is="thread-card"] .recipient-avatar {
+  margin-top: 0 !important;
+  margin-inline-end: 10px !important;   /* breathing room before the text */
+}
+
+/* ---- Menus and popups: rounded ---------------------------------------- */
+menupopup,
+panel {
+  --panel-border-radius: var(--mx-radius) !important;
+}
