@@ -1,0 +1,8 @@
+# Managed by chezmoi (private_dot_ssh/private_config). Put per-machine hosts in
+# ~/.ssh/config.d/, not here.
+Include config.d/*
+
+# Start gpg-agent (the ssh-agent, see docs/gnupg.md) before every connection.
+# A Homebrew upgrade of gnupg kills the agent, and ssh does not restart it.
+# gpgconf --launch is a no-op when the agent is already running.
+Match host * exec "gpgconf --launch gpg-agent"

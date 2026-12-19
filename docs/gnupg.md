@@ -23,6 +23,9 @@ Nothing here needs to be added by hand:
 - `.zshenv` sets `GPG_TTY` and points `SSH_AUTH_SOCK` at the agent with
   `gpgconf --list-dirs agent-ssh-socket`. That is `~/.gnupg/` on macOS and
   `/run/user/$UID/gnupg/` on systemd Linux, where a socket unit starts gpg-agent.
+- `~/.ssh/config` runs `gpgconf --launch gpg-agent` before every connection, so ssh and
+  `git pull` still work after something (such as a Homebrew upgrade of gnupg) stops the
+  agent. Per-machine hosts go in `~/.ssh/config.d/`, which it includes.
 
 ## Saving the passphrase in the keyring (Linux desktop)
 
