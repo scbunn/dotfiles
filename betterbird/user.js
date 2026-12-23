@@ -22,3 +22,9 @@ user_pref("mail.chat.enabled", false);
 
 // Let OpenPGP use the system GnuPG keyring / gpg-agent for secret keys
 user_pref("mail.openpgp.allow_external_gnupg", true);
+
+// No start page (betterbird.eu/start) in the message pane at launch
+user_pref("mailnews.start_page.enabled", false);
+
+// Never open the end-of-year donation page (it opens when version > viewed)
+user_pref("betterbird.donation.eoy.version.viewed", 9999);
